@@ -1,0 +1,13 @@
+{
+  "samples": [
+    "/samples/kick.wav",
+    "/samples/snare.wav",
+    "/samples/hihat.wav",
+    "/samples/closed-hat.wav",
+    "/samples/open-hat.wav",
+    "/samples/clap.wav",
+    "/samples/crash.wav",
+    "/samples/ride.wav"
+  ]
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "Music Synth xNFT",
+  "version": "0.1.0",
+  "entrypoint": "./out/index.html"
+}
+
