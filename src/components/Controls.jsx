@@ -151,18 +151,13 @@ export default function Controls({ bpm = 120, onPlay, onStop }) {
       setMinting(false)
     }
   }
-      {/* Mint Success Modal */}
-      <MintSuccessModal
-        isOpen={!!mintResult}
-        onClose={() => setMintResult(null)}
-        {...mintResult}
-      />
+  
 
   return (
     <>
       <header className="mb-6 p-4 bg-black/30 backdrop-blur-md rounded-lg border border-white/10">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex items-center gap-4 flex-wrap">
             <h1 className="text-2xl font-bold text-white">Music Synth</h1>
             <div className="flex items-center gap-2">
               <label className="text-white text-sm">BPM:</label>
@@ -179,28 +174,28 @@ export default function Controls({ bpm = 120, onPlay, onStop }) {
               </div>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 mt-2 md:mt-0">
             <button
               onClick={handleSave}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors text-sm"
+              className="px-3 md:px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors text-sm"
             >
               Save
             </button>
             <button
               onClick={handleLoadClick}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors text-sm"
+              className="px-3 md:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors text-sm"
             >
               Load
             </button>
             <button
               onClick={onPlay}
-              className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors"
+              className="px-4 md:px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition-colors text-sm"
             >
               Play
             </button>
             <button
               onClick={onStop}
-              className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors"
+              className="px-4 md:px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-medium transition-colors text-sm"
             >
               Stop
             </button>
@@ -226,20 +221,27 @@ export default function Controls({ bpm = 120, onPlay, onStop }) {
                   setExporting(false)
                 }
               }}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors text-sm"
+              className="px-3 md:px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors text-sm"
             >
               {exporting ? 'Exporting...' : 'Export Loop'}
             </button>
             <button
               onClick={handleMintNFT}
               disabled={minting}
-              className="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 disabled:hover:bg-yellow-600 text-white rounded-lg font-medium transition-colors text-sm"
+              className="px-3 md:px-4 py-2 bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 disabled:hover:bg-yellow-600 text-white rounded-lg font-medium transition-colors text-sm"
             >
               {minting ? 'Minting...' : 'Mint as NFT'}
             </button>
           </div>
         </div>
       </header>
+
+      {/* Mint Success Modal */}
+      <MintSuccessModal
+        isOpen={!!mintResult}
+        onClose={() => setMintResult(null)}
+        {...mintResult}
+      />
 
       {/* Load Modal */}
       {showLoadModal && (

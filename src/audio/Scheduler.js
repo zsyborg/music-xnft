@@ -1,3 +1,5 @@
+import useTransportStore from '@/stores/useTransportStore'
+
 class Scheduler {
   constructor() {
     this.lookahead = 25 // milliseconds
@@ -71,11 +73,15 @@ class Scheduler {
       this.nextNoteTime <
       audioContext.currentTime + this.scheduleAheadTime
     ) {
-      this.scheduleNote(this.currentStep, this.nextNoteTime)
+    // Update transport store current step immediately for UI sync
+    const setCurrentStep = useTransportStore.getState().setCurrentStep
+    setCurrentStep(this.currentStep)
 
-      // Advance to next step
-      this.nextNoteTime += secondsPerStep
-      this.currentStep = (this.currentStep + 1) % 16
+    this.scheduleNote(this.currentStep, this.nextNoteTime)
+
+    // Advance to next step
+    this.nextNoteTime += secondsPerStep
+    this.currentStep = (this.currentStep + 1) % 16
     }
   }
 
@@ -89,6 +95,16 @@ class Scheduler {
       if (this.pattern[padIndex] && this.pattern[padIndex][step]) {
         // Schedule this sample to play at the specified time
         this.playSampleAtTime(padIndex, time)
+        // schedule UI hit at real playback time
+        try {
+          const audioContext = this.audioEngine.audioContext
+          const now = audioContext.currentTime
+          const delayMs = Math.max(0, (time - now) * 1000)
+          const setLastHitPad = useTransportStore.getState().setLastHitPad
+          setTimeout(() => setLastHitPad(padIndex), delayMs)
+        } catch (e) {
+          // ignore UI sync errors
+        }
       }
     }
   }
