@@ -165,7 +165,7 @@ export default function Controls({ bpm = 120, onPlay, onStop }) {
                 type="number"
                 value={bpm}
                 className="w-20 px-2 py-1 bg-black/50 border border-white/20 rounded text-white text-sm"
-                readOnly
+                
               />
             </div>
             {mintStatus && (
